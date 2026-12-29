@@ -1,0 +1,6 @@
+{
+  "name": "LUXORA",
+  "description": "Luxury fine jewellery e-commerce storefront with curated rings, necklaces, earrings, bracelets, server-verified Razorpay checkout, scheduled boutique pickup, order tracking, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
