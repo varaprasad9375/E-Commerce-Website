@@ -359,6 +359,13 @@ export function AdminView() {
         <div className="mt-auto pt-4 lg:pt-6 border-t border-[#E2D8C8] hidden lg:flex flex-col gap-2">
           <button
             type="button"
+            onClick={() => navigate('icons')}
+            className="text-left text-[13px] text-[#4A433B] hover:text-[#C6A15B] cursor-pointer"
+          >
+            Icon Library
+          </button>
+          <button
+            type="button"
             onClick={() => navigate('home')}
             className="text-left text-[13px] text-[#4A433B] hover:text-[#191613] cursor-pointer"
           >

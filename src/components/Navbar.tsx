@@ -1,7 +1,14 @@
-import { Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import { useState } from 'react';
 import { useStore } from '../context/StoreContext.tsx';
 import type { AppView } from '../types.ts';
+import {
+  CloseIcon,
+  MenuIcon,
+  SearchIcon,
+  ShoppingCartIcon,
+  UserAccountIcon,
+  WishlistIcon,
+} from './icons/LuxoraIcons.tsx';
 
 const NAV_ITEMS: { label: string; view: AppView }[] = [
   { label: 'Home', view: 'home' },
@@ -39,7 +46,7 @@ export function Navbar() {
             aria-label="Dismiss announcement"
             className="absolute right-3 p-1 text-[#FAF8F4]/70 hover:text-[#FAF8F4] cursor-pointer"
           >
-            <X className="w-3.5 h-3.5" strokeWidth={1.6} />
+            <CloseIcon size={14} strokeWidth={1.5} />
           </button>
         </div>
       )}
@@ -52,14 +59,14 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label="Toggle navigation menu"
-            className="md:hidden p-1.5 -ml-1.5 text-[#191613] hover:text-[#9A7434] cursor-pointer"
+            className="md:hidden p-1.5 -ml-1.5 text-[#191613] hover:text-[#C6A15B] cursor-pointer"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
           </button>
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="font-serif text-[26px] font-medium tracking-[0.18em] text-[#191613] whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7434]"
+            className="font-serif text-[26px] font-medium tracking-[0.18em] text-[#191613] whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A15B]"
           >
             LUXORA
           </button>
@@ -98,20 +105,20 @@ export function Navbar() {
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-label="Search jewellery"
-            className="p-2 text-[#191613] hover:text-[#9A7434] transition-colors cursor-pointer"
+            className="p-2 text-[#191613] hover:text-[#C6A15B] transition-colors cursor-pointer"
           >
-            <Search className="w-[18px] h-[18px]" strokeWidth={1.6} />
+            <SearchIcon size={19} strokeWidth={1.35} />
           </button>
 
           <button
             type="button"
             onClick={() => navigate('wishlist')}
             aria-label={`Wishlist (${wishlist.length} items)`}
-            className="relative p-2 text-[#191613] hover:text-[#9A7434] transition-colors cursor-pointer"
+            className="relative p-2 text-[#191613] hover:text-[#C6A15B] transition-colors cursor-pointer flex items-center"
           >
-            <Heart className="w-[18px] h-[18px]" strokeWidth={1.6} />
+            <WishlistIcon size={19} strokeWidth={1.35} />
             {wishlist.length > 0 && (
-              <span className="ml-0.5 text-[11px] font-mono tabular-nums text-[#9A7434] align-top">
+              <span className="ml-0.5 text-[11px] font-mono tabular-nums text-[#C6A15B]">
                 {wishlist.length}
               </span>
             )}
@@ -121,18 +128,18 @@ export function Navbar() {
             type="button"
             onClick={() => setBagOpen(true)}
             aria-label={`Shopping bag (${cartCount} items)`}
-            className="flex items-center gap-1.5 py-2 px-2.5 text-[#191613] hover:text-[#9A7434] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="flex items-center gap-1.5 py-2 px-2.5 text-[#191613] hover:text-[#C6A15B] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.6} />
+            <ShoppingCartIcon size={19} strokeWidth={1.35} />
             <span className="text-[12px] font-mono tabular-nums">{cartCount}</span>
           </button>
 
           <button
             type="button"
             onClick={() => navigate('account')}
-            className="hidden sm:inline-flex items-center gap-1.5 py-2 px-4 text-[13px] font-medium bg-[#191613] text-[#FAF8F4] hover:bg-[#9A7434] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 py-2 px-4 text-[13px] font-medium bg-[#191613] text-[#FAF8F4] hover:bg-[#C6A15B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <User className="w-3.5 h-3.5" strokeWidth={1.7} />
+            <UserAccountIcon size={15} strokeWidth={1.4} />
             <span>{customerUser ? customerUser.fullName.split(' ')[0] : 'Account'}</span>
           </button>
         </div>

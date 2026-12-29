@@ -1,7 +1,13 @@
-import { ArrowRight, ShieldCheck, Sparkles, Store } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useState } from 'react';
 import { useStore } from '../context/StoreContext.tsx';
 import { ATELIER_IMAGE, HERO_IMAGE, TESTIMONIALS } from '../data/seed.ts';
+import {
+  DiamondIcon,
+  LuxoraIcon,
+  SecurityIcon,
+  StorePickupIcon,
+} from './icons/LuxoraIcons.tsx';
 import { MediaFrame } from './MediaFrame.tsx';
 import { ProductCard } from './ProductCard.tsx';
 
@@ -97,10 +103,18 @@ export function HomeView() {
                   alt={cat.name}
                   aspectClass="aspect-[4/3]"
                 />
-                <div className="pt-4 flex items-baseline justify-between gap-2">
-                  <h3 className="font-serif text-[24px] text-[#191613] group-hover:text-[#9A7434] transition-colors">
-                    {cat.name}
-                  </h3>
+                <div className="pt-4 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <LuxoraIcon
+                      name={cat.slug}
+                      size={18}
+                      strokeWidth={1.35}
+                      variant="gold"
+                    />
+                    <h3 className="font-serif text-[24px] text-[#191613] group-hover:text-[#C6A15B] transition-colors">
+                      {cat.name}
+                    </h3>
+                  </div>
                   <span className="text-xs font-mono tabular-nums text-[#6B6258]">
                     {count} pieces
                   </span>
@@ -192,7 +206,7 @@ export function HomeView() {
 
             <div className="mt-8 pt-8 border-t border-[#E2D8C8] space-y-6">
               <div className="flex items-start gap-4">
-                <ShieldCheck className="w-5 h-5 text-[#9A7434] shrink-0 mt-0.5" strokeWidth={1.5} />
+                <SecurityIcon variant="gold" size={22} strokeWidth={1.35} className="shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-[15px] font-semibold text-[#191613]">
                     BIS HUID Hallmarked &amp; IGI Certified
@@ -204,7 +218,7 @@ export function HomeView() {
                 </div>
               </div>
               <div className="flex items-start gap-4">
-                <Store className="w-5 h-5 text-[#9A7434] shrink-0 mt-0.5" strokeWidth={1.5} />
+                <StorePickupIcon variant="gold" size={22} strokeWidth={1.35} className="shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-[15px] font-semibold text-[#191613]">
                     Scheduled Private Boutique Pickup
@@ -216,7 +230,7 @@ export function HomeView() {
                 </div>
               </div>
               <div className="flex items-start gap-4">
-                <Sparkles className="w-5 h-5 text-[#9A7434] shrink-0 mt-0.5" strokeWidth={1.5} />
+                <DiamondIcon variant="gold" size={22} strokeWidth={1.35} className="shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-[15px] font-semibold text-[#191613]">
                     Lifetime Care &amp; Re-Polishing

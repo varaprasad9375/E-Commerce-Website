@@ -35,7 +35,8 @@ export type AppView =
   | 'account'
   | 'about'
   | 'contact'
-  | 'admin';
+  | 'admin'
+  | 'icons';
 
 export interface Category {
   id: string;

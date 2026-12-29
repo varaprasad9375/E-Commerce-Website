@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useStore } from '../context/StoreContext.tsx';
+import { FacebookIcon, InstagramIcon, YouTubeIcon } from './icons/LuxoraIcons.tsx';
 
 export function Footer() {
   const { navigate, subscribeNewsletter, stores } = useStore();
@@ -30,6 +31,35 @@ export function Footer() {
             <p className="mt-5 text-[13px] text-[#B3A898]">
               Concierge · concierge@luxora.in · +91 22 4092 8810
             </p>
+            <div className="mt-5 flex items-center gap-4 text-[#C6A15B]">
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LUXORA on Instagram"
+                className="hover:text-[#FAF8F4] transition-colors"
+              >
+                <InstagramIcon size={19} strokeWidth={1.35} />
+              </a>
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LUXORA on Facebook"
+                className="hover:text-[#FAF8F4] transition-colors"
+              >
+                <FacebookIcon size={19} strokeWidth={1.35} />
+              </a>
+              <a
+                href="https://youtube.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LUXORA on YouTube"
+                className="hover:text-[#FAF8F4] transition-colors"
+              >
+                <YouTubeIcon size={20} strokeWidth={1.35} />
+              </a>
+            </div>
           </div>
 
           {/* Categories */}
@@ -113,6 +143,15 @@ export function Footer() {
               <li>
                 <button
                   type="button"
+                  onClick={() => navigate('icons')}
+                  className="hover:text-[#E2C285] transition-colors cursor-pointer"
+                >
+                  Icon Library
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => navigate('admin')}
                   className="hover:text-[#E2C285] transition-colors cursor-pointer"
                 >
@@ -138,11 +177,11 @@ export function Footer() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email address"
                 aria-label="Email address for newsletter"
-                className="flex-1 bg-[#24201B] border border-[#3B342C] px-4 py-2.5 text-[14px] text-[#FAF8F4] placeholder:text-[#8E8375] focus:outline-none focus:border-[#C6A669]"
+                className="flex-1 bg-[#24201B] border border-[#3B342C] px-4 py-2.5 text-[14px] text-[#FAF8F4] placeholder:text-[#8E8375] focus:outline-none focus:border-[#C6A15B]"
               />
               <button
                 type="submit"
-                className="px-5 py-2.5 bg-[#9A7434] hover:bg-[#B08740] text-[#FAF8F4] text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                className="px-5 py-2.5 bg-[#C6A15B] hover:bg-[#B08D4A] text-[#191613] font-medium text-[13px] whitespace-nowrap shrink-0 transition-colors cursor-pointer"
               >
                 Subscribe
               </button>
@@ -150,7 +189,7 @@ export function Footer() {
             {feedback && (
               <p
                 className={`mt-2.5 text-[13px] ${
-                  feedback.ok ? 'text-[#C6A669]' : 'text-[#E39A9A]'
+                  feedback.ok ? 'text-[#C6A15B]' : 'text-[#E39A9A]'
                 }`}
               >
                 {feedback.message}

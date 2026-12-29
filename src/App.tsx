@@ -1,4 +1,3 @@
-import { MessageCircle } from 'lucide-react';
 import { AccountView } from './components/AccountView.tsx';
 import { AdminView } from './components/AdminView.tsx';
 import { BagDrawer } from './components/BagDrawer.tsx';
@@ -8,6 +7,8 @@ import { CatalogView } from './components/CatalogView.tsx';
 import { CheckoutView } from './components/CheckoutView.tsx';
 import { Footer } from './components/Footer.tsx';
 import { HomeView } from './components/HomeView.tsx';
+import { IconSystemView } from './components/IconSystemView.tsx';
+import { WhatsAppIcon } from './components/icons/LuxoraIcons.tsx';
 import { Navbar } from './components/Navbar.tsx';
 import { OrderConfirmationView, TrackOrderView } from './components/OrderViews.tsx';
 import { ProductDetailView } from './components/ProductDetailView.tsx';
@@ -40,6 +41,7 @@ function LuxoraShell() {
         {view === 'about' && <AboutView />}
         {view === 'contact' && <ContactView />}
         {view === 'admin' && <AdminView />}
+        {view === 'icons' && <IconSystemView />}
       </main>
 
       {!isAdmin && <Footer />}
@@ -51,9 +53,9 @@ function LuxoraShell() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Contact LUXORA on WhatsApp"
-          className="no-print fixed bottom-5 left-5 z-30 w-11 h-11 bg-[#191613] hover:bg-[#2D6A4F] text-[#FAF8F4] flex items-center justify-center transition-colors border border-[#2E2923]"
+          className="no-print fixed bottom-5 left-5 z-30 w-11 h-11 bg-[#191613] hover:bg-[#2D6A4F] text-[#C6A15B] hover:text-[#FAF8F4] flex items-center justify-center transition-colors border border-[#2E2923]"
         >
-          <MessageCircle className="w-5 h-5" strokeWidth={1.6} />
+          <WhatsAppIcon size={20} strokeWidth={1.35} />
         </a>
       )}
 
